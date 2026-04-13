@@ -6,7 +6,7 @@ pub fn find_best_move(state: &GameState, piece: &Piece) -> Option<(usize, usize)
     let heatmap = generate_heatmap(state);
 
     let mut best_move = None;
-    let mut best_score = 0;
+    let mut best_score = i32::MIN;
 
     for y in 0..state.height {
         for x in 0..state.width {
