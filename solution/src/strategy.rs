@@ -27,6 +27,7 @@ fn generate_heatmap(state: &GameState) -> Vec<Vec<i32>> {
     let mut heatmap = vec![vec![-1; state.width]; state.height];
     let mut queue = VecDeque::new();
 
+    // Initialize the queue with all opponent cells
     for y in 0..state.height {
         for x in 0..state.width {
             if state.opp_player.is_my_cell(state.grid[y][x]) {
@@ -36,6 +37,7 @@ fn generate_heatmap(state: &GameState) -> Vec<Vec<i32>> {
         }
     }
 
+    // BFS to calculate distances (8 directions for smoother gradient)
     let directions: [(isize, isize); 8] = [
         (0, 1),
         (1, 0),
@@ -68,12 +70,13 @@ fn generate_heatmap(state: &GameState) -> Vec<Vec<i32>> {
         }
     }
 
+    // Invert distances so that cells closer to the opponent have higher scores.
     for y in 0..state.height {
         for x in 0..state.width {
             if heatmap[y][x] != -1 {
                 heatmap[y][x] = max_dist - heatmap[y][x];
             } else {
-                heatmap[y][x] = 0;
+                heatmap[y][x] = 0; // Unreachable
             }
         }
     }
