@@ -28,5 +28,5 @@ pub fn is_valid_placement(
         }
     }
 
-    overlap_count >= 1
+    overlap_count == 1
 }
